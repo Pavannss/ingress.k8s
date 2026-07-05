@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name : demojob
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name : nginxcont
+              image: nginx
+              command: ["/bin/bash","-c","sudo apt update; sleep 20"]
+          restartPolicy : Never
+
